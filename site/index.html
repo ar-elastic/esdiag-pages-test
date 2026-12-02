@@ -15,18 +15,19 @@
   /* Apply a saved theme choice before first paint (falls back to the system setting) */
   try { var t = localStorage.getItem('esdiag-theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
 </script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Mono:wght@400;700&family=Space+Grotesk:wght@500&display=swap">
 <style>
-/* Elastic brand (Bold Minimalism). Light: White and Light Grey sections, Developer Blue card outlines.
-   Dark: Developer Blue page with Midnight sections (the brand's "premium dark" backgrounds).
-   Both: Elastic Blue hero and closing CTA, short Light Teal rules under card headings, Pink as the punctuation accent. */
+/* Elastic brand (Bold Minimalism), checked against brand.elastic.co Colors and Elky pages.
+   Light: Elastic Blue hero, White and Light Gray sections, Developer Blue card outlines.
+   Dark: Developer Blue page (an official background colour), Midnight hero and alternating sections,
+   Light Teal accents. Both: Elastic Blue closing CTA, short Light Teal rules under card headings,
+   Pink as the punctuation accent. Only core, background, text and greyscale colours are used. */
 :root {
-  /* Brand palette (Elastic Brand Guide 2026) */
+  /* Brand palette (brand.elastic.co/302f66895/p/35c153-colors) */
   --elastic-blue: #0B64DD;
   --developer-blue: #101C3F;
   --midnight: #153385;
   --light-teal: #48EFCF;
-  --sky-blue: #45A8FF;
   --pink: #F04E98;
   --yellow: #FEC514;
   --dark-ink: #1C1E23;
@@ -47,23 +48,30 @@
   --label: var(--elastic-blue);
   --code-bg: var(--light-grey);
   --chip-bg: var(--white);
+  --hero: var(--elastic-blue);
+  --ticker-bg: var(--light-grey);
 
   --font: "Inter", Arial, sans-serif;
   --mono: "Space Mono", ui-monospace, Menlo, monospace;
+  --elky-font: "Space Grotesk", "Inter", Arial, sans-serif;   /* Elky's thoughts: Space Grotesk Medium */
   color-scheme: light;
 }
+/* Dark: White text 16.7:1 on Developer Blue and 11.4:1 on Midnight; Light Teal 11.5:1 and 7.9:1;
+   Medium Gray 12.8:1 and 8.7:1. Elastic Blue is used for outlines only (3.1:1), never for text. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: var(--developer-blue); --fg: var(--white); --text2: var(--medium-gray); --tint: var(--midnight);
-    --card: var(--developer-blue); --outline: var(--sky-blue); --rule: var(--midnight);
-    --accent: var(--sky-blue); --label: var(--light-teal); --code-bg: var(--midnight); --chip-bg: transparent;
+    --card: var(--developer-blue); --outline: var(--elastic-blue); --rule: var(--midnight);
+    --accent: var(--light-teal); --label: var(--light-teal); --code-bg: var(--midnight); --chip-bg: transparent;
+    --hero: var(--midnight); --ticker-bg: var(--developer-blue);
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --bg: var(--developer-blue); --fg: var(--white); --text2: var(--medium-gray); --tint: var(--midnight);
-  --card: var(--developer-blue); --outline: var(--sky-blue); --rule: var(--midnight);
-  --accent: var(--sky-blue); --label: var(--light-teal); --code-bg: var(--midnight); --chip-bg: transparent;
+  --card: var(--developer-blue); --outline: var(--elastic-blue); --rule: var(--midnight);
+  --accent: var(--light-teal); --label: var(--light-teal); --code-bg: var(--midnight); --chip-bg: transparent;
+  --hero: var(--midnight); --ticker-bg: var(--developer-blue);
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -101,8 +109,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outlin
 .btn::after { content: " \2197"; }
 .on-blue .btn { background: var(--white); color: var(--elastic-blue); }
 
-/* Hero: Elastic Blue with white text, in both themes */
-.hero { position: relative; overflow: hidden; background: var(--elastic-blue); color: var(--white); padding-block: 88px 96px; }
+/* Hero: Elastic Blue in light, Midnight in dark, white text in both */
+.hero { position: relative; overflow: hidden; background: var(--hero); color: var(--white); padding-block: 88px 96px; }
 .hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; -webkit-mask-image: linear-gradient(100deg, rgba(0,0,0,.15) 30%, #000 78%); mask-image: linear-gradient(100deg, rgba(0,0,0,.15) 30%, #000 78%); }
 .hero .wrap { position: relative; }
 .on-blue .eyebrow, .on-blue .lede, .on-blue .small { color: var(--white); }
@@ -115,11 +123,11 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outlin
 .cmd span { min-width: 0; overflow-wrap: anywhere; }
 .cmd span::before { content: "$ "; color: var(--light-teal); }
 .cmd button, .theme-toggle { font: inherit; font-size: 0.72rem; background: transparent; color: var(--white); border: 1px solid rgba(255,255,255,.55); border-radius: 4px; padding: 5px 10px; cursor: pointer; flex: none; }
-.cmd button:hover, .theme-toggle:hover { background: var(--white); color: var(--elastic-blue); }
+.cmd button:hover, .theme-toggle:hover { background: var(--white); color: var(--hero); }
 .theme-toggle { position: absolute; z-index: 2; top: calc(16px + env(safe-area-inset-top, 0px)); right: max(16px, env(safe-area-inset-right, 0px)); font-family: var(--mono); letter-spacing: 0.08em; text-transform: uppercase; }
 
 /* Ticker */
-.ticker { background: var(--tint); color: var(--label); border-block: 1px solid var(--rule); overflow: hidden; font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; padding-block: 13px; }
+.ticker { background: var(--ticker-bg); color: var(--label); border-block: 1px solid var(--rule); overflow: hidden; font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; padding-block: 13px; }
 .track { display: flex; width: max-content; animation: marquee 36s linear infinite; }
 .track span { padding-inline: 22px; white-space: nowrap; }
 .track span::after { content: "\25A0"; margin-left: 44px; font-size: 0.5rem; vertical-align: middle; color: var(--pink); }
@@ -177,8 +185,13 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outlin
 .cta { background: var(--elastic-blue); color: var(--white); }
 .cta-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 48px; align-items: center; }
 .small { font-size: 0.95rem; margin-top: 28px; }
-/* Elky slot: shows only when Brand-approved artwork (elky.svg or elky.png) is placed next to this page */
-.elky { margin: 0; width: clamp(160px, 22vw, 260px); }
+/* Elky slot (brand.elastic.co/302f66895/p/592be1-elky).
+   Shows only when Brand-approved artwork (elky.svg or elky.png) is placed next to this page; nothing is drawn here.
+   Thoughts: Space Grotesk Medium, Dark Ink, centred, joined to his face by a gently arced line with a small gap.
+   Dark Ink needs a light ground, so Elky sits on a White panel in both themes. */
+.elky { margin: 0; width: clamp(220px, 26vw, 300px); background: var(--white); color: var(--dark-ink); border-radius: 12px; padding: 22px 20px 18px; display: flex; flex-direction: column; align-items: center; }
+.elky-thought { font-family: var(--elky-font); font-weight: 500; font-size: 1rem; line-height: 1.35; text-align: center; color: var(--dark-ink); max-width: 22ch; }
+.elky-line { display: block; width: 44px; height: 34px; margin: 6px 0 4px 38px; color: var(--dark-ink); }
 .elky img { display: block; width: 100%; height: auto; }
 
 .reveal.in { animation: rise .8s cubic-bezier(.2, .7, .2, 1) both; animation-delay: calc(var(--i, 0) * 110ms); }
@@ -316,6 +329,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outlin
       <p class="small">Questions about using ESDiag with your deployment? Reach out to your Elastic account team.</p>
     </div>
     <figure class="elky" id="elky" hidden>
+      <figcaption class="elky-thought">Grab a diagnostic and let's see what your cluster is telling us.</figcaption>
+      <svg class="elky-line" viewBox="0 0 44 34" aria-hidden="true"><path d="M4 3 Q 34 6 38 31" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
       <img src="elky.svg" alt="Elky, the Elastic mascot" width="260" height="260"
            onload="document.getElementById('elky').hidden = false"
            onerror="if (!this.dataset.tried) { this.dataset.tried = '1'; this.src = 'elky.png'; }">
