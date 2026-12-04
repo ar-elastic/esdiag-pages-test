@@ -1,0 +1,280 @@
+{
+  "version": "0.16.4",
+  "series": "0.16",
+  "title": "What's New in ESDiag 0.16 — Elastic Stack Diagnostics",
+  "description": "ESDiag 0.16.4 adds a standalone local stack, refreshed Kibana dashboards and an agentic diagnostic assistant, bundle outcome reporting, and more reliable large-diagnostic ingestion.",
+  "hero": {
+    "eyebrow": "ESDiag 0.16 · Release notes",
+    "title": [
+      "What's new",
+      "in ESDiag 0.16."
+    ],
+    "lede": "Run a secure local stack without a repository checkout, explore refreshed Kibana assets, and see outcomes for included diagnostics.",
+    "cta": {
+      "label": "See 0.16.4 on GitHub",
+      "href": "https://github.com/elastic/esdiag/releases/tag/0.16.4"
+    },
+    "command": "./esdiag-local up"
+  },
+  "ticker": [
+    "Standalone local stack",
+    "Kibana dashboards",
+    "Diagnostic assistant",
+    "Bundle outcomes",
+    "Large diagnostics",
+    "Index settings fix"
+  ],
+  "sections": [
+    {
+      "band": true,
+      "eyebrow": "Standalone local stack",
+      "title": [
+        "Run a local stack",
+        "without a checkout."
+      ],
+      "tone": "tealc",
+      "lede": "`esdiag-local` creates and manages a secure local ESDiag and Elastic Stack deployment from a standalone release artifact.",
+      "blocks": [
+        {
+          "type": "commands",
+          "items": [
+            "./esdiag-local up",
+            "./esdiag-local secrets password"
+          ]
+        },
+        {
+          "type": "opts",
+          "items": [
+            {
+              "term": "Lifecycle",
+              "text": "Create, operate, upgrade, and remove local deployments, with status, logs, secrets, version, and self-update workflows."
+            },
+            {
+              "term": "Troubleshooting",
+              "text": "Persist an ESDiag log level with `--log-level` and restart only the named Elasticsearch, Kibana, or ESDiag service."
+            },
+            {
+              "term": "Local state",
+              "text": "User-mode settings, saved jobs, hosts, and keystore state persist across container recreation."
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "label": "Why it matters",
+          "text": "Run the official ESDiag image and manage its local stack without cloning the repository."
+        },
+        {
+          "type": "refs",
+          "items": [
+            359
+          ]
+        }
+      ]
+    },
+    {
+      "rule": true,
+      "eyebrow": "Kibana assets",
+      "title": [
+        "More ways",
+        "to explore diagnostics."
+      ],
+      "tone": "blue",
+      "lede": "The bundled Kibana experience adds and refreshes dashboards for cluster, node, index, ingest, search, lifecycle, shard, task, Kubernetes, and Logstash analysis.",
+      "blocks": [
+        {
+          "type": "cols",
+          "items": [
+            {
+              "k": "Dashboards",
+              "title": "Expanded analysis",
+              "text": "Explore diagnostic dashboards across Elastic Stack and Kubernetes areas."
+            },
+            {
+              "k": "Assistant",
+              "title": "Agentic diagnostic assistant",
+              "text": "Use the bundled skill with its supporting references, tool, and workflow."
+            },
+            {
+              "k": "Guide",
+              "title": "LLM setup",
+              "text": "Follow a guide to configure AI assistant resources for ESDiag workflows."
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "label": "Why it matters",
+          "text": "The refreshed dashboards and assistant resources are bundled with the local stack."
+        },
+        {
+          "type": "refs",
+          "items": [
+            357,
+            361
+          ]
+        }
+      ]
+    },
+    {
+      "eyebrow": "Bundle reporting",
+      "title": [
+        "See each child",
+        "diagnostic outcome."
+      ],
+      "tone": "pink",
+      "lede": "When ECK and Kubernetes Platform archives include diagnostic bundles, ESDiag reports the child-job outcomes.",
+      "blocks": [
+        {
+          "type": "chips",
+          "label": "Reported outcomes",
+          "items": [
+            "Completed",
+            "Skipped",
+            "Failed"
+          ]
+        },
+        {
+          "type": "note",
+          "label": "Why it matters",
+          "text": "Child progress and results appear in the web interface, with matching CLI and synchronous API results."
+        },
+        {
+          "type": "refs",
+          "items": [
+            336
+          ]
+        }
+      ]
+    },
+    {
+      "rule": true,
+      "eyebrow": "Processing",
+      "title": [
+        "Handle large diagnostics",
+        "with clearer accounting."
+      ],
+      "tone": "grey",
+      "lede": "Elasticsearch bulk exports now split batches using both document-count and byte-size limits.",
+      "blocks": [
+        {
+          "type": "opts",
+          "items": [
+            {
+              "term": "Bulk sends",
+              "text": "Failed bulk-send accounting is preserved in diagnostic reports."
+            },
+            {
+              "term": "Node stats",
+              "text": "Node-stats child streams are reported independently, with matching templates for node-derived metrics."
+            },
+            {
+              "term": "Ingest and Logstash",
+              "text": "The ingest processor metrics dataset is corrected, and Logstash diagnostic ingestion works across supported fixture layouts."
+            }
+          ]
+        },
+        {
+          "type": "refs",
+          "items": [
+            338
+          ]
+        }
+      ]
+    },
+    {
+      "eyebrow": "Fixes",
+      "title": [
+        "More reliable",
+        "ingestion and handoff."
+      ],
+      "tone": "blue",
+      "blocks": [
+        {
+          "type": "opts",
+          "items": [
+            {
+              "term": "Index settings",
+              "text": "Fixed ingestion for standard indices without a searchable snapshot `repository_uuid`."
+            },
+            {
+              "term": "Service Link commands",
+              "text": "Fixed quoted curl commands so pasted URLs, tokens, and filenames are normalized correctly."
+            }
+          ]
+        },
+        {
+          "type": "refs",
+          "items": [
+            362,
+            334,
+            326
+          ]
+        }
+      ]
+    },
+    {
+      "rule": true,
+      "eyebrow": "Before you upgrade",
+      "title": [
+        "Check local stack",
+        "compatibility."
+      ],
+      "tone": "pink",
+      "blocks": [
+        {
+          "type": "opts",
+          "items": [
+            {
+              "term": "Elastic security",
+              "text": "`esdiag-local` requires Elastic security. The unsupported `--insecure` deployment option is not available because bundled agent skills, tools, workflows, and dashboards require secured stack capabilities."
+            },
+            {
+              "term": "`esdiag-control`",
+              "text": "Repository development workflows remain available. Its local lifecycle commands use the same implementation as `esdiag-local`."
+            }
+          ]
+        },
+        {
+          "type": "refs",
+          "items": [
+            359
+          ]
+        }
+      ]
+    },
+    {
+      "eyebrow": "Get this release",
+      "title": [
+        "Upgrade",
+        "to 0.16."
+      ],
+      "tone": "blue",
+      "lede": "See the release page for ESDiag 0.16.4 and read the complete changelog.",
+      "blocks": [
+        {
+          "type": "buttons",
+          "items": [
+            {
+              "label": "ESDiag 0.16.4 on GitHub",
+              "href": "https://github.com/elastic/esdiag/releases/tag/0.16.4"
+            }
+          ]
+        },
+        {
+          "type": "links",
+          "items": [
+            {
+              "label": "Full changelog",
+              "href": "https://github.com/elastic/esdiag/blob/0.16.4/CHANGELOG.md"
+            },
+            {
+              "label": "ESDiag overview",
+              "href": "https://elastic.github.io/esdiag/"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
