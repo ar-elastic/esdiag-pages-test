@@ -1,0 +1,176 @@
+{
+  "version": "0.14.2",
+  "series": "0.14",
+  "title": "What's New in ESDiag 0.14 — Elastic Stack Diagnostics",
+  "description": "ESDiag 0.14.2 adds index mapping summaries, failure store metadata, and lower memory use when processing large diagnostics.",
+  "hero": {
+    "eyebrow": "ESDiag 0.14.2 · Release notes",
+    "title": [
+      "What's new",
+      "in ESDiag 0.14.2."
+    ],
+    "lede": "See mapping summaries in index statistics, get more accurate failure store metadata, and process large diagnostics with less memory.",
+    "cta": {
+      "label": "See 0.14.2 on GitHub",
+      "href": "https://github.com/elastic/esdiag/releases/tag/0.14.2"
+    }
+  },
+  "ticker": [
+    "Mapping stats",
+    "Failure stores",
+    "Less memory",
+    "Faster exports",
+    "Lookup status",
+    "Build metadata"
+  ],
+  "sections": [
+    {
+      "eyebrow": "Index statistics",
+      "title": [
+        "See field types",
+        "in mapping summaries."
+      ],
+      "tone": "blue",
+      "lede": "A new mappings processor enriches index statistics with mapping summaries, including field type counts for every index.",
+      "blocks": [
+        {
+          "type": "note",
+          "label": "Why it matters",
+          "text": "Index statistics now include a summary of the field types in each index."
+        },
+        {
+          "type": "refs",
+          "items": [
+            243
+          ]
+        }
+      ]
+    },
+    {
+      "eyebrow": "Failure stores",
+      "title": [
+        "Failure store indices.",
+        "Correct data stream metadata."
+      ],
+      "tone": "pink",
+      "lede": "Failure store `.fs-*` indices are enriched with the correct data stream metadata.",
+      "blocks": [
+        {
+          "type": "note",
+          "label": "Why it matters",
+          "text": "Failure store indices now carry the data stream metadata they need."
+        },
+        {
+          "type": "refs",
+          "items": [
+            239
+          ]
+        }
+      ]
+    },
+    {
+      "eyebrow": "Large diagnostics",
+      "title": [
+        "Process large files.",
+        "Use less memory."
+      ],
+      "tone": "blue",
+      "lede": "Streaming deserialization reduces baseline memory use by up to 80% for massive diagnostics. A follow-on export optimization reduces memory use by an additional ~30%, reaching up to ~90% below baseline for extra-large diagnostics.",
+      "blocks": [
+        {
+          "type": "note",
+          "label": "Why it matters",
+          "text": "Large diagnostics can be processed with substantially less memory, without building a heavy DOM tree for document relay."
+        },
+        {
+          "type": "refs",
+          "items": [
+            247,
+            251
+          ]
+        }
+      ]
+    },
+    {
+      "eyebrow": "Diagnostic metadata",
+      "title": [
+        "Carry context.",
+        "Track lookup results."
+      ],
+      "tone": "grey",
+      "lede": "Diagnostics can propagate `parent_id` and orchestration metadata. Lookups now record parsed status and failures.",
+      "blocks": [
+        {
+          "type": "note",
+          "label": "Why it matters",
+          "text": "Diagnostic context is carried through orchestration, and lookup results include their parsed status and failures."
+        },
+        {
+          "type": "refs",
+          "items": [
+            240,
+            241
+          ]
+        }
+      ]
+    },
+    {
+      "eyebrow": "Build and distribution",
+      "title": [
+        "Smaller assets.",
+        "Automated build files."
+      ],
+      "tone": "pink",
+      "lede": "ESDiag embeds assets in `assets.tar.gz` to reduce final build size. The build script auto-generates `NOTICE.txt` and SBOM files.",
+      "blocks": [
+        {
+          "type": "note",
+          "label": "Why it matters",
+          "text": "The release build includes compressed embedded assets and generated compliance files."
+        },
+        {
+          "type": "refs",
+          "items": [
+            229,
+            235,
+            245,
+            249
+          ]
+        }
+      ]
+    },
+    {
+      "eyebrow": "Get this release",
+      "title": [
+        "Upgrade",
+        "to 0.14.2."
+      ],
+      "tone": "blue",
+      "lede": "See the release and full changelog for all changes in ESDiag 0.14.2.",
+      "blocks": [
+        {
+          "type": "buttons",
+          "items": [
+            {
+              "label": "ESDiag 0.14.2 on GitHub",
+              "href": "https://github.com/elastic/esdiag/releases/tag/0.14.2"
+            }
+          ]
+        },
+        {
+          "type": "links",
+          "items": [
+            {
+              "label": "Full changelog",
+              "href": "https://github.com/elastic/esdiag/blob/0.14.2/CHANGELOG.md"
+            },
+            {
+              "label": "ESDiag overview",
+              "href": "https://elastic.github.io/esdiag/"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
