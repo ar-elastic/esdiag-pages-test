@@ -4,12 +4,12 @@
   "title": "What's New in ESDiag 0.14 — Elastic Stack Diagnostics",
   "description": "ESDiag 0.14.2 adds index mapping summaries, failure store metadata, and lower memory use when processing large diagnostics.",
   "hero": {
-    "eyebrow": "ESDiag 0.14.2 · Release notes",
+    "eyebrow": "ESDiag 0.14 · Release notes",
     "title": [
       "What's new",
-      "in ESDiag 0.14.2."
+      "in ESDiag 0.14."
     ],
-    "lede": "See mapping summaries in index statistics, get more accurate failure store metadata, and process large diagnostics with less memory.",
+    "lede": "See mapping summaries in index statistics, preserve data stream metadata for failure stores, and use less memory on large diagnostics.",
     "cta": {
       "label": "See 0.14.2 on GitHub",
       "href": "https://github.com/elastic/esdiag/releases/tag/0.14.2"
@@ -18,20 +18,19 @@
   "ticker": [
     "Mapping stats",
     "Failure stores",
-    "Less memory",
-    "Faster exports",
-    "Lookup status",
-    "Build metadata"
+    "Lower memory",
+    "Streaming",
+    "Build automation"
   ],
   "sections": [
     {
       "eyebrow": "Index statistics",
       "title": [
-        "See field types",
-        "in mapping summaries."
+        "See the mappings",
+        "behind each index."
       ],
       "tone": "blue",
-      "lede": "A new mappings processor enriches index statistics with mapping summaries, including field type counts for every index.",
+      "lede": "The mappings processor enriches index statistics with mapping summaries, including field type counts for every index.",
       "blocks": [
         {
           "type": "note",
@@ -47,10 +46,11 @@
       ]
     },
     {
+      "rule": true,
       "eyebrow": "Failure stores",
       "title": [
-        "Failure store indices.",
-        "Correct data stream metadata."
+        "Keep data stream",
+        "metadata intact."
       ],
       "tone": "pink",
       "lede": "Failure store `.fs-*` indices are enriched with the correct data stream metadata.",
@@ -58,7 +58,7 @@
         {
           "type": "note",
           "label": "Why it matters",
-          "text": "Failure store indices now carry the data stream metadata they need."
+          "text": "Failure store indices now carry the data stream metadata needed to identify them correctly."
         },
         {
           "type": "refs",
@@ -69,18 +69,36 @@
       ]
     },
     {
+      "band": true,
       "eyebrow": "Large diagnostics",
       "title": [
-        "Process large files.",
-        "Use less memory."
+        "Process large files",
+        "with less memory."
       ],
-      "tone": "blue",
-      "lede": "Streaming deserialization reduces baseline memory use by up to 80% for massive diagnostics. A follow-on export optimization reduces memory use by an additional ~30%, reaching up to ~90% below baseline for extra-large diagnostics.",
+      "tone": "tealc",
+      "lede": "Streaming deserialization and optimized document export reduce memory use when processing large Elasticsearch diagnostics.",
       "blocks": [
+        {
+          "type": "pipe",
+          "items": [
+            {
+              "title": "Stream input",
+              "text": "Streaming deserialization reduces the baseline memory footprint by up to 80% for massive diagnostics."
+            },
+            {
+              "title": "Relay documents",
+              "text": "Using `Box<RawValue>` for pass-through payloads avoids heavy DOM-tree building overhead."
+            },
+            {
+              "title": "Preserve metadata",
+              "text": "Pre-serialized metadata contributes to a further memory reduction."
+            }
+          ]
+        },
         {
           "type": "note",
           "label": "Why it matters",
-          "text": "Large diagnostics can be processed with substantially less memory, without building a heavy DOM tree for document relay."
+          "text": "The release notes report an additional ~30% memory reduction from the export optimization, reaching up to ~90% below baseline for extra-large diagnostics."
         },
         {
           "type": "refs",
@@ -92,47 +110,75 @@
       ]
     },
     {
-      "eyebrow": "Diagnostic metadata",
+      "rule": true,
+      "eyebrow": "Processing details",
       "title": [
-        "Carry context.",
-        "Track lookup results."
+        "More context",
+        "through the pipeline."
       ],
       "tone": "grey",
-      "lede": "Diagnostics can propagate `parent_id` and orchestration metadata. Lookups now record parsed status and failures.",
       "blocks": [
         {
-          "type": "note",
-          "label": "Why it matters",
-          "text": "Diagnostic context is carried through orchestration, and lookup results include their parsed status and failures."
+          "type": "cols",
+          "items": [
+            {
+              "k": "Metadata",
+              "title": "Diagnostic context",
+              "text": "Propagate diagnostic `parent_id` and orchestration metadata."
+            },
+            {
+              "k": "Lookups",
+              "title": "Parsed status",
+              "text": "Record parsed status and failures for lookups."
+            },
+            {
+              "k": "Tasks",
+              "title": "Missing node metadata",
+              "text": "Fix a tasks processor panic when node metadata is missing."
+            }
+          ]
         },
         {
           "type": "refs",
           "items": [
             240,
-            241
+            241,
+            242
           ]
         }
       ]
     },
     {
-      "eyebrow": "Build and distribution",
+      "eyebrow": "Build and assets",
       "title": [
-        "Smaller assets.",
-        "Automated build files."
+        "Smaller builds,",
+        "automated metadata."
       ],
-      "tone": "pink",
-      "lede": "ESDiag embeds assets in `assets.tar.gz` to reduce final build size. The build script auto-generates `NOTICE.txt` and SBOM files.",
+      "tone": "blue",
       "blocks": [
         {
-          "type": "note",
-          "label": "Why it matters",
-          "text": "The release build includes compressed embedded assets and generated compliance files."
+          "type": "opts",
+          "items": [
+            {
+              "term": "`assets.tar.gz`",
+              "text": "Embed assets in a compressed archive to reduce final build size."
+            },
+            {
+              "term": "Asset setup",
+              "text": "Allow skipping assets when security is disabled."
+            },
+            {
+              "term": "`NOTICE.txt` and SBOM",
+              "text": "Generate license notice and SBOM files in the build script."
+            }
+          ]
         },
         {
           "type": "refs",
           "items": [
             229,
             235,
+            244,
             245,
             249
           ]
@@ -145,8 +191,7 @@
         "Upgrade",
         "to 0.14.2."
       ],
-      "tone": "blue",
-      "lede": "See the release and full changelog for all changes in ESDiag 0.14.2.",
+      "tone": "pink",
       "blocks": [
         {
           "type": "buttons",
@@ -162,7 +207,7 @@
           "items": [
             {
               "label": "Full changelog",
-              "href": "https://github.com/elastic/esdiag/blob/0.14.2/CHANGELOG.md"
+              "href": "https://github.com/elastic/esdiag/blob/main/CHANGELOG.md"
             },
             {
               "label": "ESDiag overview",

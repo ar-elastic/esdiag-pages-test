@@ -204,9 +204,9 @@ section:not(.next) .cmd { background: var(--band); color: var(--band-fg); }
 <header class="hero">
   <canvas id="net" aria-hidden="true"></canvas>
   <div class="wrap">
-    <p class="eyebrow">ESDiag 0.14.2 · Release notes</p>
-    <h1><span>What's new</span><span class="tealc">in ESDiag 0.14.2.</span></h1>
-    <p class="lede">See mapping summaries in index statistics, get more accurate failure store metadata, and process large diagnostics with less memory.</p>
+    <p class="eyebrow">ESDiag 0.14 · Release notes</p>
+    <h1><span>What's new</span><span class="tealc">in ESDiag 0.14.</span></h1>
+    <p class="lede">See mapping summaries in index statistics, preserve data stream metadata for failure stores, and use less memory on large diagnostics.</p>
     <div class="hero-row">
       <a class="btn" href="https://github.com/elastic/esdiag/releases/tag/0.14.2">See 0.14.2 on GitHub</a>
       <span hidden><span id="cmd-text"></span><button type="button" id="copy-cmd" tabindex="-1"></button></span>
@@ -216,63 +216,61 @@ section:not(.next) .cmd { background: var(--band); color: var(--band-fg); }
 
 <div class="ticker" aria-hidden="true">
   <div class="track">
-    <span>Mapping stats</span><span>Failure stores</span><span>Less memory</span><span>Faster exports</span><span>Lookup status</span><span>Build metadata</span><span>Mapping stats</span><span>Failure stores</span><span>Less memory</span><span>Faster exports</span><span>Lookup status</span><span>Build metadata</span>
-    <span>Mapping stats</span><span>Failure stores</span><span>Less memory</span><span>Faster exports</span><span>Lookup status</span><span>Build metadata</span><span>Mapping stats</span><span>Failure stores</span><span>Less memory</span><span>Faster exports</span><span>Lookup status</span><span>Build metadata</span>
+    <span>Mapping stats</span><span>Failure stores</span><span>Lower memory</span><span>Streaming</span><span>Build automation</span><span>Mapping stats</span><span>Failure stores</span><span>Lower memory</span><span>Streaming</span><span>Build automation</span>
+    <span>Mapping stats</span><span>Failure stores</span><span>Lower memory</span><span>Streaming</span><span>Build automation</span><span>Mapping stats</span><span>Failure stores</span><span>Lower memory</span><span>Streaming</span><span>Build automation</span>
   </div>
 </div>
 
 <section>
   <div class="wrap">
     <p class="eyebrow">Index statistics</p>
-    <h2><span>See field types</span><span class="blue">in mapping summaries.</span></h2>
-    <p class="lede">A new mappings processor enriches index statistics with mapping summaries, including field type counts for every index.</p>
+    <h2><span>See the mappings</span><span class="blue">behind each index.</span></h2>
+    <p class="lede">The mappings processor enriches index statistics with mapping summaries, including field type counts for every index.</p>
     <p class="note-block"><b>Why it matters</b>Index statistics now include a summary of the field types in each index.</p>
     <p class="refs">Details: <a href="https://github.com/elastic/esdiag/issues/243">#243</a></p>
   </div>
 </section>
-<section>
+<section class="rule-top">
   <div class="wrap">
     <p class="eyebrow">Failure stores</p>
-    <h2><span>Failure store indices.</span><span class="pink">Correct data stream metadata.</span></h2>
+    <h2><span>Keep data stream</span><span class="pink">metadata intact.</span></h2>
     <p class="lede">Failure store <code>.fs-*</code> indices are enriched with the correct data stream metadata.</p>
-    <p class="note-block"><b>Why it matters</b>Failure store indices now carry the data stream metadata they need.</p>
+    <p class="note-block"><b>Why it matters</b>Failure store indices now carry the data stream metadata needed to identify them correctly.</p>
     <p class="refs">Details: <a href="https://github.com/elastic/esdiag/issues/239">#239</a></p>
   </div>
 </section>
-<section>
+<section class="next">
   <div class="wrap">
     <p class="eyebrow">Large diagnostics</p>
-    <h2><span>Process large files.</span><span class="blue">Use less memory.</span></h2>
-    <p class="lede">Streaming deserialization reduces baseline memory use by up to 80% for massive diagnostics. A follow-on export optimization reduces memory use by an additional ~30%, reaching up to ~90% below baseline for extra-large diagnostics.</p>
-    <p class="note-block"><b>Why it matters</b>Large diagnostics can be processed with substantially less memory, without building a heavy DOM tree for document relay.</p>
+    <h2><span>Process large files</span><span class="tealc">with less memory.</span></h2>
+    <p class="lede">Streaming deserialization and optimized document export reduce memory use when processing large Elasticsearch diagnostics.</p>
+    <ol class="pipe n3"><li><h3>Stream input</h3><p>Streaming deserialization reduces the baseline memory footprint by up to 80% for massive diagnostics.</p></li><li><h3>Relay documents</h3><p>Using <code>Box&lt;RawValue&gt;</code> for pass-through payloads avoids heavy DOM-tree building overhead.</p></li><li><h3>Preserve metadata</h3><p>Pre-serialized metadata contributes to a further memory reduction.</p></li></ol>
+    <p class="note-block"><b>Why it matters</b>The release notes report an additional ~30% memory reduction from the export optimization, reaching up to ~90% below baseline for extra-large diagnostics.</p>
     <p class="refs">Details: <a href="https://github.com/elastic/esdiag/issues/247">#247</a>, <a href="https://github.com/elastic/esdiag/issues/251">#251</a></p>
   </div>
 </section>
-<section>
+<section class="rule-top">
   <div class="wrap">
-    <p class="eyebrow">Diagnostic metadata</p>
-    <h2><span>Carry context.</span><span class="grey">Track lookup results.</span></h2>
-    <p class="lede">Diagnostics can propagate <code>parent_id</code> and orchestration metadata. Lookups now record parsed status and failures.</p>
-    <p class="note-block"><b>Why it matters</b>Diagnostic context is carried through orchestration, and lookup results include their parsed status and failures.</p>
-    <p class="refs">Details: <a href="https://github.com/elastic/esdiag/issues/240">#240</a>, <a href="https://github.com/elastic/esdiag/issues/241">#241</a></p>
+    <p class="eyebrow">Processing details</p>
+    <h2><span>More context</span><span class="grey">through the pipeline.</span></h2>
+    <div class="cols"><div><p class="k">Metadata</p><h3>Diagnostic context</h3><p>Propagate diagnostic <code>parent_id</code> and orchestration metadata.</p></div><div><p class="k">Lookups</p><h3>Parsed status</h3><p>Record parsed status and failures for lookups.</p></div><div><p class="k">Tasks</p><h3>Missing node metadata</h3><p>Fix a tasks processor panic when node metadata is missing.</p></div></div>
+    <p class="refs">Details: <a href="https://github.com/elastic/esdiag/issues/240">#240</a>, <a href="https://github.com/elastic/esdiag/issues/241">#241</a>, <a href="https://github.com/elastic/esdiag/issues/242">#242</a></p>
   </div>
 </section>
 <section>
   <div class="wrap">
-    <p class="eyebrow">Build and distribution</p>
-    <h2><span>Smaller assets.</span><span class="pink">Automated build files.</span></h2>
-    <p class="lede">ESDiag embeds assets in <code>assets.tar.gz</code> to reduce final build size. The build script auto-generates <code>NOTICE.txt</code> and SBOM files.</p>
-    <p class="note-block"><b>Why it matters</b>The release build includes compressed embedded assets and generated compliance files.</p>
-    <p class="refs">Details: <a href="https://github.com/elastic/esdiag/issues/229">#229</a>, <a href="https://github.com/elastic/esdiag/issues/235">#235</a>, <a href="https://github.com/elastic/esdiag/issues/245">#245</a>, <a href="https://github.com/elastic/esdiag/issues/249">#249</a></p>
+    <p class="eyebrow">Build and assets</p>
+    <h2><span>Smaller builds,</span><span class="blue">automated metadata.</span></h2>
+    <dl class="opts"><dt><code>assets.tar.gz</code></dt><dd>Embed assets in a compressed archive to reduce final build size.</dd><dt>Asset setup</dt><dd>Allow skipping assets when security is disabled.</dd><dt><code>NOTICE.txt</code> and SBOM</dt><dd>Generate license notice and SBOM files in the build script.</dd></dl>
+    <p class="refs">Details: <a href="https://github.com/elastic/esdiag/issues/229">#229</a>, <a href="https://github.com/elastic/esdiag/issues/235">#235</a>, <a href="https://github.com/elastic/esdiag/issues/244">#244</a>, <a href="https://github.com/elastic/esdiag/issues/245">#245</a>, <a href="https://github.com/elastic/esdiag/issues/249">#249</a></p>
   </div>
 </section>
 <section>
   <div class="wrap">
     <p class="eyebrow">Get this release</p>
-    <h2><span>Upgrade</span><span class="blue">to 0.14.2.</span></h2>
-    <p class="lede">See the release and full changelog for all changes in ESDiag 0.14.2.</p>
+    <h2><span>Upgrade</span><span class="pink">to 0.14.2.</span></h2>
     <div class="hero-row"><a class="btn" href="https://github.com/elastic/esdiag/releases/tag/0.14.2">ESDiag 0.14.2 on GitHub</a></div>
-    <p class="links"><a href="https://github.com/elastic/esdiag/blob/0.14.2/CHANGELOG.md">Full changelog</a><a href="https://elastic.github.io/esdiag/">ESDiag overview</a></p>
+    <p class="links"><a href="https://github.com/elastic/esdiag/blob/main/CHANGELOG.md">Full changelog</a><a href="https://elastic.github.io/esdiag/">ESDiag overview</a></p>
   </div>
 </section>
 
