@@ -1,0 +1,380 @@
+{
+  "title": "What's New in ESDiag 0.15 — Elastic Stack Diagnostics",
+  "description": "ESDiag 0.15 adds saved jobs, zip delivery, broader collection support, native desktop apps, host management, an encrypted keystore and an AI workflow skill.",
+  "hero": {
+    "eyebrow": "ESDiag 0.15 · Release notes",
+    "title": [
+      "What's new",
+      "in ESDiag 0.15."
+    ],
+    "lede": "Reusable jobs, wider diagnostic collection and native desktop apps make ESDiag easier to run and share.",
+    "cta": {
+      "label": "See 0.15.0 on GitHub",
+      "href": "https://github.com/elastic/esdiag/releases/tag/0.15.0"
+    },
+    "command": "docker pull docker.elastic.co/esdiag/esdiag"
+  },
+  "ticker": [
+    "Saved jobs",
+    "Staged workflow",
+    "Desktop app",
+    "Zip bundles",
+    "Elastic upload",
+    "Host management",
+    "Encrypted keystore",
+    "Agent skill"
+  ],
+  "sections": [
+    {
+      "eyebrow": "Jobs and workflow",
+      "title": [
+        "Save the work.",
+        "Run it again."
+      ],
+      "tone": "blue",
+      "lede": "Saved jobs persist named diagnostic configurations for the CLI, web and desktop.",
+      "band": true,
+      "blocks": [
+        {
+          "type": "grid",
+          "items": [
+            {
+              "tag": "CLI",
+              "title": "Reusable jobs",
+              "text": "Persist, list and re-run named configurations. Compatible `collect` and `process` invocations can use `--save-job <NAME>`."
+            },
+            {
+              "tag": "Web",
+              "title": "Staged workflow",
+              "text": "The web UI adds improved card controls, validation, bundle delivery and a jobs-oriented flow for work in progress."
+            },
+            {
+              "tag": "Desktop",
+              "title": "The same workflow",
+              "text": "Desktop-hosted behavior aligns with the web UI, including the staged diagnostic workflow and follow-on actions."
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "label": "Why it matters",
+          "text": "You can track a collection and its follow-on actions while using the same named diagnostic configuration across interfaces."
+        },
+        {
+          "type": "refs",
+          "items": [
+            295,
+            300,
+            317
+          ]
+        }
+      ]
+    },
+    {
+      "rule": true,
+      "eyebrow": "Collections",
+      "title": [
+        "More sources.",
+        "One bundle."
+      ],
+      "tone": "pink",
+      "lede": "`esdiag collect` and `esdiag process` now produce a single `.zip` archive.",
+      "blocks": [
+        {
+          "type": "cols",
+          "items": [
+            {
+              "k": "Sources",
+              "title": "Choose endpoints",
+              "text": "Use `--sources` to override the default `sources.yml` and resolve endpoints dynamically. API selection targets specific endpoints instead of all endpoints."
+            },
+            {
+              "k": "Coverage",
+              "title": "More diagnostics",
+              "text": "Collection now includes Kibana and Logstash APIs, Elasticsearch snapshot diagnostics, and Elastic Cloud Admin raw-by-path support."
+            },
+            {
+              "k": "Delivery",
+              "title": "Zip and upload",
+              "text": "The archive can be passed directly into the collection-upload workflow without manually locating a runtime-generated filename."
+            }
+          ]
+        },
+        {
+          "type": "refs",
+          "items": [
+            252,
+            255,
+            260,
+            261,
+            264,
+            274,
+            279,
+            306
+          ]
+        }
+      ]
+    },
+    {
+      "rule": true,
+      "eyebrow": "Hosts and secrets",
+      "title": [
+        "Manage hosts.",
+        "Protect their secrets."
+      ],
+      "tone": "grey",
+      "lede": "Host management includes explicit lifecycle commands and stronger saved-host authentication.",
+      "blocks": [
+        {
+          "type": "opts",
+          "items": [
+            {
+              "term": "`esdiag host add`",
+              "text": "Add a configured host."
+            },
+            {
+              "term": "`esdiag host update`",
+              "text": "Update a saved host and its auth handling."
+            },
+            {
+              "term": "`esdiag host list`",
+              "text": "Inspect configured hosts."
+            },
+            {
+              "term": "`esdiag host auth`",
+              "text": "Test a saved host without modifying it."
+            },
+            {
+              "term": "`esdiag host remove`",
+              "text": "Remove a saved host."
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "label": "Keystore",
+          "text": "The web and CLI share file-based unlock leases. Host records are unauthenticated or backed by stored secrets, with legacy reads and `keystore migrate` compatibility."
+        },
+        {
+          "type": "refs",
+          "items": [
+            266,
+            269,
+            282,
+            286,
+            297,
+            299,
+            306
+          ]
+        }
+      ]
+    },
+    {
+      "rule": true,
+      "eyebrow": "Desktop and containers",
+      "title": [
+        "Run natively.",
+        "Or with Docker."
+      ],
+      "tone": "tealc",
+      "lede": "ESDiag is available as a native desktop application and through the Elastic container registry.",
+      "blocks": [
+        {
+          "type": "cols",
+          "items": [
+            {
+              "k": "Desktop",
+              "title": "Native Tauri app",
+              "text": "Experimental desktop applications are available for Linux, Windows and MacOS."
+            },
+            {
+              "k": "Packaging",
+              "title": "Multi-platform builds",
+              "text": "Desktop builds and packaging support cover the supported platforms."
+            },
+            {
+              "k": "Container",
+              "title": "Elastic registry",
+              "text": "Pull the ESDiag container from the Elastic registry."
+            }
+          ]
+        },
+        {
+          "type": "commands",
+          "items": [
+            "docker pull docker.elastic.co/esdiag/esdiag"
+          ]
+        },
+        {
+          "type": "refs",
+          "items": [
+            253,
+            268,
+            283
+          ]
+        }
+      ]
+    },
+    {
+      "rule": true,
+      "eyebrow": "Agentic workflows",
+      "title": [
+        "Let an agent.",
+        "Run the workflow."
+      ],
+      "tone": "blue",
+      "lede": "An `esdiag` Claude Code operational skill supports AI-assisted diagnostic workflows.",
+      "blocks": [
+        {
+          "type": "opts",
+          "items": [
+            {
+              "term": "Claude Code skill",
+              "text": "Adds an `esdiag` operational skill for AI-assisted collection and processing workflows."
+            },
+            {
+              "term": "`--agent`",
+              "text": "Condenses command output to reduce token usage in agentic and automation workflows."
+            },
+            {
+              "term": "CLI summaries",
+              "text": "Human-readable completion output moves to `stderr`, keeping streamed `stdout` pipe-safe."
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "label": "Why it matters",
+          "text": "Kibana links are viewer-aware, and follow-on status output makes automated actions clearer."
+        },
+        {
+          "type": "refs",
+          "items": [
+            257,
+            306
+          ]
+        }
+      ]
+    },
+    {
+      "rule": true,
+      "eyebrow": "Reliability",
+      "title": [
+        "Clearer output.",
+        "Safer retries."
+      ],
+      "tone": "pink",
+      "lede": "Service, processing and HTTP behavior has been refined across collection and automation.",
+      "blocks": [
+        {
+          "type": "opts",
+          "items": [
+            {
+              "term": "HTTP retries",
+              "text": "The Elasticsearch exporter handles HTTP 429 responses with exponential backoff."
+            },
+            {
+              "term": "Authentication",
+              "text": "Elasticsearch and Logstash `401` and `403` collection failures are no longer retried."
+            },
+            {
+              "term": "`service_link`",
+              "text": "The `service_link` endpoint now supports `wait_for_completion`."
+            },
+            {
+              "term": "Structured logging",
+              "text": "Logging uses the `tracing` crate for structured, span-annotated output."
+            }
+          ]
+        },
+        {
+          "type": "refs",
+          "items": [
+            287,
+            288,
+            303,
+            301,
+            284,
+            251,
+            285,
+            271
+          ]
+        }
+      ]
+    },
+    {
+      "rule": true,
+      "eyebrow": "Before you upgrade",
+      "title": [
+        "Update host commands.",
+        "Check runbooks."
+      ],
+      "tone": "grey",
+      "blocks": [
+        {
+          "type": "opts",
+          "items": [
+            {
+              "term": "`esdiag host`",
+              "text": "`esdiag host` now requires an explicit lifecycle subcommand. The legacy positional form is no longer supported."
+            },
+            {
+              "term": "Add a host",
+              "text": "`esdiag host <name> <app> <url> ...` becomes `esdiag host add <name> <app> <url> ...`."
+            },
+            {
+              "term": "Update a host",
+              "text": "`esdiag host <name> --secret ...` becomes `esdiag host update <name> --secret ...`."
+            },
+            {
+              "term": "Host mutations",
+              "text": "Mutations are no longer implicit upserts. `add` is create-only, `update` is update-only, `remove` deletes, `list` inspects saved hosts, and `auth` tests a saved host."
+            }
+          ]
+        },
+        {
+          "type": "refs",
+          "items": [
+            297,
+            306
+          ]
+        }
+      ]
+    },
+    {
+      "eyebrow": "Get this release",
+      "title": [
+        "Upgrade",
+        "to 0.15."
+      ],
+      "tone": "blue",
+      "lede": "Download the 0.15.0 release or pull the container image.",
+      "blocks": [
+        {
+          "type": "buttons",
+          "items": [
+            {
+              "label": "ESDiag 0.15.0 on GitHub",
+              "href": "https://github.com/elastic/esdiag/releases/tag/0.15.0"
+            }
+          ]
+        },
+        {
+          "type": "links",
+          "items": [
+            {
+              "label": "Full changelog",
+              "href": "https://github.com/elastic/esdiag/blob/main/CHANGELOG.md"
+            },
+            {
+              "label": "ESDiag overview",
+              "href": "https://elastic.github.io/esdiag/"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "version": "0.15.0",
+  "series": "0.15"
+}
